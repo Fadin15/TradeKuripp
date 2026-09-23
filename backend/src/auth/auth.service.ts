@@ -3,10 +3,14 @@ import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { JwtService } from '@nestjs/jwt/dist/jwt.service';
 
 @Injectable()
 export class AuthService {
-    constructor(private readonly prisma: PrismaService) {}
+    constructor(
+        private readonly prisma: PrismaService,
+        private readonly jwtService: JwtService
+    ) {}
 
     async register(dto:RegisterDto) {
         const existingUser = await this.prisma.user.findUnique({
@@ -53,19 +57,34 @@ export class AuthService {
             throw new UnauthorizedException('Invalid email or password');
         }
         
-        const passwordValid = await bcrypt.compare(dto.password, user.password);
+        const passwordValid = await bcrypt.compare(
+            dto.password,
+             user.password,
+            );
 
         if(!passwordValid) {
             throw new UnauthorizedException('Invalid email or password');
         }
+
+        const payload = {
+            sub: user.id,
+            email: user.email,
+            role: user.role,
+        };
+
+        const accessToken = await this.jwtService.signAsync(payload);
+
         
 
         return {
-            id: user.id,
-            email: user.email,
-            firstName: user.firstName,
-            lastName: user.lastName,
-            role: user.role,
+            accessToken,
+            user: {
+                id: user.id,
+                email: user.email,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                role: user.role,
+            },
         };
     }
 }
