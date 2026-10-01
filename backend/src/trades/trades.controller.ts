@@ -4,8 +4,10 @@ import {
   Get,
   Param,
   Post,
+  Query,
   Req,
   UseGuards,
+  Delete,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Request } from 'express';
@@ -13,6 +15,7 @@ import { TradesService } from './trades.service';
 import { CreateTradeDto } from './dto/create-trade.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CloseTradeDto } from './dto/close-trade.dto';
+import { TradeQueryDto } from './dto/trade-query.dto';
 
 interface AuthenticatedRequest extends Request {
   user: {
@@ -29,11 +32,13 @@ interface AuthenticatedRequest extends Request {
 export class TradesController {
   constructor(private readonly tradesService: TradesService) {}
 
-  @Get()
-  async findAll(@Req() req: AuthenticatedRequest) {
-    return this.tradesService.findAll(req.user.userId);
-  }
-
+ @Get()
+findAll(@Req() req, @Query() query: TradeQueryDto) {
+  return this.tradesService.findAll(
+    req.user.userId,
+    query,
+  );
+}
   @Get(':id')
   async findOne(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.tradesService.findOne(req.user.userId, id);
@@ -62,4 +67,13 @@ export class TradesController {
       dto,
     );
   }
+
+
+  @Delete(':id')
+async remove(
+  @Req() req: AuthenticatedRequest,
+  @Param('id') id: string,
+) {
+  return this.tradesService.remove(req.user.userId, id);
+}
 }

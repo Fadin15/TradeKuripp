@@ -30,6 +30,7 @@ export type TradeAvgAggregateOutputType = {
   entryPrice: runtime.Decimal | null
   exitPrice: runtime.Decimal | null
   quantity: runtime.Decimal | null
+  contractMultiplier: runtime.Decimal | null
   stopLoss: runtime.Decimal | null
   takeProfit: runtime.Decimal | null
   fees: runtime.Decimal | null
@@ -42,6 +43,7 @@ export type TradeSumAggregateOutputType = {
   entryPrice: runtime.Decimal | null
   exitPrice: runtime.Decimal | null
   quantity: runtime.Decimal | null
+  contractMultiplier: runtime.Decimal | null
   stopLoss: runtime.Decimal | null
   takeProfit: runtime.Decimal | null
   fees: runtime.Decimal | null
@@ -60,6 +62,7 @@ export type TradeMinAggregateOutputType = {
   entryPrice: runtime.Decimal | null
   exitPrice: runtime.Decimal | null
   quantity: runtime.Decimal | null
+  contractMultiplier: runtime.Decimal | null
   stopLoss: runtime.Decimal | null
   takeProfit: runtime.Decimal | null
   entryTime: Date | null
@@ -88,6 +91,7 @@ export type TradeMaxAggregateOutputType = {
   entryPrice: runtime.Decimal | null
   exitPrice: runtime.Decimal | null
   quantity: runtime.Decimal | null
+  contractMultiplier: runtime.Decimal | null
   stopLoss: runtime.Decimal | null
   takeProfit: runtime.Decimal | null
   entryTime: Date | null
@@ -116,6 +120,7 @@ export type TradeCountAggregateOutputType = {
   entryPrice: number
   exitPrice: number
   quantity: number
+  contractMultiplier: number
   stopLoss: number
   takeProfit: number
   entryTime: number
@@ -140,6 +145,7 @@ export type TradeAvgAggregateInputType = {
   entryPrice?: true
   exitPrice?: true
   quantity?: true
+  contractMultiplier?: true
   stopLoss?: true
   takeProfit?: true
   fees?: true
@@ -152,6 +158,7 @@ export type TradeSumAggregateInputType = {
   entryPrice?: true
   exitPrice?: true
   quantity?: true
+  contractMultiplier?: true
   stopLoss?: true
   takeProfit?: true
   fees?: true
@@ -170,6 +177,7 @@ export type TradeMinAggregateInputType = {
   entryPrice?: true
   exitPrice?: true
   quantity?: true
+  contractMultiplier?: true
   stopLoss?: true
   takeProfit?: true
   entryTime?: true
@@ -198,6 +206,7 @@ export type TradeMaxAggregateInputType = {
   entryPrice?: true
   exitPrice?: true
   quantity?: true
+  contractMultiplier?: true
   stopLoss?: true
   takeProfit?: true
   entryTime?: true
@@ -226,6 +235,7 @@ export type TradeCountAggregateInputType = {
   entryPrice?: true
   exitPrice?: true
   quantity?: true
+  contractMultiplier?: true
   stopLoss?: true
   takeProfit?: true
   entryTime?: true
@@ -341,6 +351,7 @@ export type TradeGroupByOutputType = {
   entryPrice: runtime.Decimal
   exitPrice: runtime.Decimal | null
   quantity: runtime.Decimal
+  contractMultiplier: runtime.Decimal
   stopLoss: runtime.Decimal | null
   takeProfit: runtime.Decimal | null
   entryTime: Date
@@ -392,6 +403,7 @@ export type TradeWhereInput = {
   entryPrice?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.DecimalNullableFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.DecimalNullableFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.DecimalNullableFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFilter<"Trade"> | Date | string
@@ -428,6 +440,7 @@ export type TradeOrderByWithRelationInput = {
   entryPrice?: Prisma.SortOrder
   exitPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  contractMultiplier?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrderInput | Prisma.SortOrder
   takeProfit?: Prisma.SortOrderInput | Prisma.SortOrder
   entryTime?: Prisma.SortOrder
@@ -468,6 +481,7 @@ export type TradeWhereUniqueInput = Prisma.AtLeast<{
   entryPrice?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.DecimalNullableFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.DecimalNullableFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.DecimalNullableFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFilter<"Trade"> | Date | string
@@ -504,6 +518,7 @@ export type TradeOrderByWithAggregationInput = {
   entryPrice?: Prisma.SortOrder
   exitPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  contractMultiplier?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrderInput | Prisma.SortOrder
   takeProfit?: Prisma.SortOrderInput | Prisma.SortOrder
   entryTime?: Prisma.SortOrder
@@ -540,6 +555,7 @@ export type TradeScalarWhereWithAggregatesInput = {
   entryPrice?: Prisma.DecimalWithAggregatesFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.DecimalNullableWithAggregatesFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalWithAggregatesFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalWithAggregatesFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.DecimalNullableWithAggregatesFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.DecimalNullableWithAggregatesFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeWithAggregatesFilter<"Trade"> | Date | string
@@ -567,6 +583,7 @@ export type TradeCreateInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -600,6 +617,7 @@ export type TradeUncheckedCreateInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -631,6 +649,7 @@ export type TradeUpdateInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -664,6 +683,7 @@ export type TradeUncheckedUpdateInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -696,6 +716,7 @@ export type TradeCreateManyInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -723,6 +744,7 @@ export type TradeUpdateManyMutationInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -748,6 +770,7 @@ export type TradeUncheckedUpdateManyInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -791,6 +814,7 @@ export type TradeCountOrderByAggregateInput = {
   entryPrice?: Prisma.SortOrder
   exitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  contractMultiplier?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrder
   takeProfit?: Prisma.SortOrder
   entryTime?: Prisma.SortOrder
@@ -813,6 +837,7 @@ export type TradeAvgOrderByAggregateInput = {
   entryPrice?: Prisma.SortOrder
   exitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  contractMultiplier?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrder
   takeProfit?: Prisma.SortOrder
   fees?: Prisma.SortOrder
@@ -831,6 +856,7 @@ export type TradeMaxOrderByAggregateInput = {
   entryPrice?: Prisma.SortOrder
   exitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  contractMultiplier?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrder
   takeProfit?: Prisma.SortOrder
   entryTime?: Prisma.SortOrder
@@ -859,6 +885,7 @@ export type TradeMinOrderByAggregateInput = {
   entryPrice?: Prisma.SortOrder
   exitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  contractMultiplier?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrder
   takeProfit?: Prisma.SortOrder
   entryTime?: Prisma.SortOrder
@@ -881,6 +908,7 @@ export type TradeSumOrderByAggregateInput = {
   entryPrice?: Prisma.SortOrder
   exitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  contractMultiplier?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrder
   takeProfit?: Prisma.SortOrder
   fees?: Prisma.SortOrder
@@ -1147,6 +1175,7 @@ export type TradeCreateWithoutAccountInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1178,6 +1207,7 @@ export type TradeUncheckedCreateWithoutAccountInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1239,6 +1269,7 @@ export type TradeScalarWhereInput = {
   entryPrice?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.DecimalNullableFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.DecimalNullableFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.DecimalNullableFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFilter<"Trade"> | Date | string
@@ -1266,6 +1297,7 @@ export type TradeCreateWithoutTagsInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1298,6 +1330,7 @@ export type TradeUncheckedCreateWithoutTagsInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1344,6 +1377,7 @@ export type TradeUpdateWithoutTagsInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1376,6 +1410,7 @@ export type TradeUncheckedUpdateWithoutTagsInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1406,6 +1441,7 @@ export type TradeCreateWithoutSetupInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1438,6 +1474,7 @@ export type TradeUncheckedCreateWithoutSetupInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1494,6 +1531,7 @@ export type TradeCreateWithoutSessionInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1526,6 +1564,7 @@ export type TradeUncheckedCreateWithoutSessionInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1582,6 +1621,7 @@ export type TradeCreateWithoutPsychologyInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1614,6 +1654,7 @@ export type TradeUncheckedCreateWithoutPsychologyInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1670,6 +1711,7 @@ export type TradeCreateWithoutMistakesInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1702,6 +1744,7 @@ export type TradeUncheckedCreateWithoutMistakesInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1748,6 +1791,7 @@ export type TradeUpdateWithoutMistakesInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1780,6 +1824,7 @@ export type TradeUncheckedUpdateWithoutMistakesInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1810,6 +1855,7 @@ export type TradeCreateWithoutJournalInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1842,6 +1888,7 @@ export type TradeUncheckedCreateWithoutJournalInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1888,6 +1935,7 @@ export type TradeUpdateWithoutJournalInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1920,6 +1968,7 @@ export type TradeUncheckedUpdateWithoutJournalInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1950,6 +1999,7 @@ export type TradeCreateWithoutScreenshotsInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -1982,6 +2032,7 @@ export type TradeUncheckedCreateWithoutScreenshotsInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -2028,6 +2079,7 @@ export type TradeUpdateWithoutScreenshotsInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2060,6 +2112,7 @@ export type TradeUncheckedUpdateWithoutScreenshotsInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2090,6 +2143,7 @@ export type TradeCreateManyAccountInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -2117,6 +2171,7 @@ export type TradeUpdateWithoutAccountInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2148,6 +2203,7 @@ export type TradeUncheckedUpdateWithoutAccountInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2179,6 +2235,7 @@ export type TradeUncheckedUpdateManyWithoutAccountInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2207,6 +2264,7 @@ export type TradeCreateManySetupInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -2233,6 +2291,7 @@ export type TradeUpdateWithoutSetupInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2265,6 +2324,7 @@ export type TradeUncheckedUpdateWithoutSetupInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2296,6 +2356,7 @@ export type TradeUncheckedUpdateManyWithoutSetupInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2323,6 +2384,7 @@ export type TradeCreateManySessionInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -2349,6 +2411,7 @@ export type TradeUpdateWithoutSessionInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2381,6 +2444,7 @@ export type TradeUncheckedUpdateWithoutSessionInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2412,6 +2476,7 @@ export type TradeUncheckedUpdateManyWithoutSessionInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2439,6 +2504,7 @@ export type TradeCreateManyPsychologyInput = {
   entryPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime: Date | string
@@ -2465,6 +2531,7 @@ export type TradeUpdateWithoutPsychologyInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2497,6 +2564,7 @@ export type TradeUncheckedUpdateWithoutPsychologyInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2528,6 +2596,7 @@ export type TradeUncheckedUpdateManyWithoutPsychologyInput = {
   entryPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   exitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  contractMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   entryTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2604,6 +2673,7 @@ export type TradeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   entryPrice?: boolean
   exitPrice?: boolean
   quantity?: boolean
+  contractMultiplier?: boolean
   stopLoss?: boolean
   takeProfit?: boolean
   entryTime?: boolean
@@ -2641,6 +2711,7 @@ export type TradeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   entryPrice?: boolean
   exitPrice?: boolean
   quantity?: boolean
+  contractMultiplier?: boolean
   stopLoss?: boolean
   takeProfit?: boolean
   entryTime?: boolean
@@ -2673,6 +2744,7 @@ export type TradeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   entryPrice?: boolean
   exitPrice?: boolean
   quantity?: boolean
+  contractMultiplier?: boolean
   stopLoss?: boolean
   takeProfit?: boolean
   entryTime?: boolean
@@ -2705,6 +2777,7 @@ export type TradeSelectScalar = {
   entryPrice?: boolean
   exitPrice?: boolean
   quantity?: boolean
+  contractMultiplier?: boolean
   stopLoss?: boolean
   takeProfit?: boolean
   entryTime?: boolean
@@ -2723,7 +2796,7 @@ export type TradeSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TradeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accountId" | "symbol" | "direction" | "status" | "outcome" | "entryPrice" | "exitPrice" | "quantity" | "stopLoss" | "takeProfit" | "entryTime" | "exitTime" | "fees" | "pnl" | "riskAmount" | "rMultiple" | "setupId" | "sessionId" | "psychologyId" | "notes" | "importSource" | "externalId" | "createdAt" | "updatedAt", ExtArgs["result"]["trade"]>
+export type TradeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accountId" | "symbol" | "direction" | "status" | "outcome" | "entryPrice" | "exitPrice" | "quantity" | "contractMultiplier" | "stopLoss" | "takeProfit" | "entryTime" | "exitTime" | "fees" | "pnl" | "riskAmount" | "rMultiple" | "setupId" | "sessionId" | "psychologyId" | "notes" | "importSource" | "externalId" | "createdAt" | "updatedAt", ExtArgs["result"]["trade"]>
 export type TradeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   account?: boolean | Prisma.TradingAccountDefaultArgs<ExtArgs>
   setup?: boolean | Prisma.Trade$setupArgs<ExtArgs>
@@ -2770,6 +2843,7 @@ export type $TradePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     entryPrice: runtime.Decimal
     exitPrice: runtime.Decimal | null
     quantity: runtime.Decimal
+    contractMultiplier: runtime.Decimal
     stopLoss: runtime.Decimal | null
     takeProfit: runtime.Decimal | null
     entryTime: Date
@@ -3226,6 +3300,7 @@ export interface TradeFieldRefs {
   readonly entryPrice: Prisma.FieldRef<"Trade", 'Decimal'>
   readonly exitPrice: Prisma.FieldRef<"Trade", 'Decimal'>
   readonly quantity: Prisma.FieldRef<"Trade", 'Decimal'>
+  readonly contractMultiplier: Prisma.FieldRef<"Trade", 'Decimal'>
   readonly stopLoss: Prisma.FieldRef<"Trade", 'Decimal'>
   readonly takeProfit: Prisma.FieldRef<"Trade", 'Decimal'>
   readonly entryTime: Prisma.FieldRef<"Trade", 'DateTime'>

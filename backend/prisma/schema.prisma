@@ -153,9 +153,10 @@ model Trade {
   status    TradeStatus    @default(CLOSED)
   outcome   TradeOutcome?
 
-  entryPrice Decimal  @db.Decimal(20, 8)
-  exitPrice  Decimal? @db.Decimal(20, 8)
-  quantity   Decimal  @db.Decimal(20, 8)
+  entryPrice         Decimal  @db.Decimal(20, 8)
+  exitPrice          Decimal? @db.Decimal(20, 8)
+  quantity           Decimal  @db.Decimal(20, 8)
+  contractMultiplier Decimal  @default(1) @db.Decimal(20, 8)
 
   stopLoss   Decimal? @db.Decimal(20, 8)
   takeProfit Decimal? @db.Decimal(20, 8)

@@ -7,6 +7,7 @@ import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateTradeDto } from './dto/create-trade.dto';
 import { CloseTradeDto } from './dto/close-trade.dto';
+import { TradeQueryDto } from './dto/trade-query.dto';
 
 @Injectable()
 export class TradesService {
@@ -73,7 +74,8 @@ export class TradesService {
             throw new BadRequestException(
               'For LONG trades, stop loss must be less than entry price',
             );
-}if (
+}
+if (
   dto.direction === 'LONG' &&
   takeProfit !== null &&
   takeProfit.lte(entryPrice)
@@ -101,6 +103,21 @@ if (
   throw new BadRequestException(
     'For SHORT trades, take profit must be less than entry price',
   );
+}
+
+if (dto.setupId) {
+  const setup = await this.prisma.setup.findFirst({
+    where: {
+      id: dto.setupId,
+      userId,
+    },
+  });
+
+  if (!setup) {
+    throw new NotFoundException(
+      'Setup not found',
+    );
+  }
 }
 
     // 2. Create the trade
@@ -132,34 +149,144 @@ if (
 
     return trade;
   }
-  async findAll(userId: string) {
-    return this.prisma.trade.findMany({
-      where: {
+
+  async findAll(userId: string, query: TradeQueryDto) {
+  const {
+    accountId,
+    symbol,
+    direction,
+    outcome,
+    setupId,
+    sessionId,
+    startDate,
+    endDate,
+    page = 1,
+    limit = 25,
+  } = query;
+
+  const where = {
+    account: {
+      userId,
+      ...(accountId ? { id: accountId } : {}),
+    },
+
+    ...(symbol
+      ? {
+          symbol: {
+            equals: symbol.trim().toUpperCase(),
+          },
+        }
+      : {}),
+
+    ...(direction ? { direction } : {}),
+    ...(outcome ? { outcome } : {}),
+    ...(setupId ? { setupId } : {}),
+    ...(sessionId ? { sessionId } : {}),
+
+    ...(startDate || endDate
+      ? {
+          entryTime: {
+            ...(startDate ? { gte: new Date(startDate) } : {}),
+            ...(endDate ? { lte: new Date(endDate) } : {}),
+          },
+        }
+      : {}),
+  };
+
+  const skip = (page - 1) * limit;
+
+  const [trades, total] = await this.prisma.$transaction([
+    this.prisma.trade.findMany({
+      where,
+      include: {
         account: {
-          userId,
+          select: {
+            id: true,
+            name: true,
+            accountType: true,
+            currency: true,
+          },
         },
+        setup: true,
+        session: true,
+        psychology: true,
+        tags: {
+          include: {
+            tag: true,
+          },
+        },
+        mistakes: {
+          include: {
+            mistake: true,
+          },
+        },
+        journal: true,
+        screenshots: true,
       },
       orderBy: {
         entryTime: 'desc',
       },
-    });
-  }
+      skip,
+      take: limit,
+    }),
+
+    this.prisma.trade.count({
+      where,
+    }),
+  ]);
+
+  return {
+    data: trades,
+    meta: {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    },
+  };
+}
 
   async findOne(userId: string, id: string) {
-    const trade = await this.prisma.trade.findFirst({
-      where: {
-        id,
-        account: {
-          userId,
+  const trade = await this.prisma.trade.findFirst({
+    where: {
+      id,
+      account: {
+        userId,
+      },
+    },
+    include: {
+      account: {
+        select: {
+          id: true,
+          name: true,
+          accountType: true,
+          currency: true,
         },
       },
-    });
+      setup: true,
+      session: true,
+      psychology: true,
+      tags: {
+        include: {
+          tag: true,
+        },
+      },
+      mistakes: {
+        include: {
+          mistake: true,
+        },
+      },
+      journal: true,
+      screenshots: true,
+    },
+  });
 
-    if (!trade) {
-      throw new NotFoundException('Trade not found');
-    }
-      return trade;
+  if (!trade) {
+    throw new NotFoundException('Trade not found');
   }
+
+  return trade;
+}
 
   async close(
     userId: string,
@@ -250,4 +377,30 @@ if (
       },
     });   
   }
+
+  async remove(userId: string, tradeId: string) {
+  const trade = await this.prisma.trade.findFirst({
+    where: {
+      id: tradeId,
+      account: {
+        userId,
+      },
+    },
+  });
+
+  if (!trade) {
+    throw new NotFoundException('Trade not found');
+  }
+
+  await this.prisma.trade.delete({
+    where: {
+      id: tradeId,
+    },
+  });
+
+  return {
+    message: 'Trade deleted successfully',
+    id: tradeId,
+  };
+}
 }

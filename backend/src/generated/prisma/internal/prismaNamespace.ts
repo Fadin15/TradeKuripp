@@ -1573,6 +1573,7 @@ export const TradeScalarFieldEnum = {
   entryPrice: 'entryPrice',
   exitPrice: 'exitPrice',
   quantity: 'quantity',
+  contractMultiplier: 'contractMultiplier',
   stopLoss: 'stopLoss',
   takeProfit: 'takeProfit',
   entryTime: 'entryTime',
