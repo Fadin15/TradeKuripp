@@ -597,17 +597,8 @@ describe('TradesService', () => {
         async (callback: any) => {
           const tx = {
             trade: {
-              findFirst: jest
-                .fn()
-                .mockResolvedValue(
-                  openTrade,
-                ),
-
-              update: jest
-                .fn()
-                .mockResolvedValue(
-                  updatedTrade,
-                ),
+              updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+              findUniqueOrThrow: jest.fn().mockResolvedValue(updatedTrade),
             },
           };
 
@@ -765,11 +756,8 @@ describe('TradesService', () => {
         async (callback: any) => {
           const tx = {
             trade: {
-              findFirst: jest
-                .fn()
-                .mockResolvedValue(null),
-
-              update: jest.fn(),
+              updateMany: jest.fn().mockResolvedValue({ count: 0 }),
+              findUniqueOrThrow: jest.fn(),
             },
           };
 
