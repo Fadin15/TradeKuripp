@@ -24,9 +24,12 @@ Install Node.js, npm and Docker Compose.
 ```bash
 git clone https://github.com/Fadin15/TradeKuripp.git
 cd TradeKuripp
+cp .env.example .env
+# Set POSTGRES_PASSWORD in .env before starting Docker.
 docker compose up -d
 cd backend
 npm ci
+cp .env.example .env
 ```
 
 Configure DATABASE_URL and JWT_SECRET in backend/.env using fresh local credentials matching the database configuration.
@@ -49,7 +52,7 @@ The backend defaults to port 3000 with Swagger at /api. Configure distinct front
 
 ## Verification and status
 
-Run npm run build in both applications and npm test in backend. Runtime and test results have not been independently verified. This is a journal under development, not a live execution service. Replace the development database password in Compose before use.
+Run npm run build in both applications and npm test in backend. Runtime and test results have not been independently verified. This is a journal under development, not a live execution service. The Compose password is supplied through the root .env file. Rotate previously exposed passwords; old Git history is unchanged.
 
 ## Author
 
