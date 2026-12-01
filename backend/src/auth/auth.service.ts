@@ -1,9 +1,9 @@
-import { Injectable, ConflictException, UnauthorizedException } from '@nestjs/common';
+import { Injectable, ConflictException, UnauthorizedException, BadRequestException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
-import { JwtService } from '@nestjs/jwt/dist/jwt.service';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
@@ -13,6 +13,9 @@ export class AuthService {
     ) {}
 
     async register(dto:RegisterDto) {
+        if (Buffer.byteLength(dto.password, 'utf8') > 72) {
+            throw new BadRequestException('Password must not exceed 72 UTF-8 bytes');
+        }
         const existingUser = await this.prisma.user.findUnique({
             where: {
                 email: dto.email.toLowerCase(),
