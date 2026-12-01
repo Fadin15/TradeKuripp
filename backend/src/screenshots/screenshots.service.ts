@@ -111,7 +111,7 @@ export class ScreenshotsService {
       data: {
         caption:
           dto.caption !== undefined
-            ? dto.caption.trim() || null
+            ? dto.caption?.trim() || null
             : undefined,
       },
     });
