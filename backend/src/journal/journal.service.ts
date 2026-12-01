@@ -111,17 +111,17 @@ export class JournalService {
       data: {
         moodBefore:
           dto.moodBefore !== undefined
-            ? dto.moodBefore.trim() || null
+            ? dto.moodBefore?.trim() || null
             : undefined,
 
         moodAfter:
           dto.moodAfter !== undefined
-            ? dto.moodAfter.trim() || null
+            ? dto.moodAfter?.trim() || null
             : undefined,
 
         notes:
           dto.notes !== undefined
-            ? dto.notes.trim() || null
+            ? dto.notes?.trim() || null
             : undefined,
       },
     });
