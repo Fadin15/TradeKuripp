@@ -36,6 +36,10 @@ export class TradesService {
       );
     }
 
+    if (!dto.symbol.trim()) {
+      throw new BadRequestException('Symbol cannot be blank');
+    }
+
     const entryPrice = new Prisma.Decimal(
       dto.entryPrice,
     );
@@ -50,12 +54,12 @@ export class TradesService {
       );
 
     const stopLoss =
-      dto.stopLoss !== undefined
+      dto.stopLoss != null
         ? new Prisma.Decimal(dto.stopLoss)
         : null;
 
     const takeProfit =
-      dto.takeProfit !== undefined
+      dto.takeProfit != null
         ? new Prisma.Decimal(dto.takeProfit)
         : null;
 
@@ -438,38 +442,10 @@ export class TradesService {
         },
       );
 
-    /*
-     * Re-check the trade inside the transaction.
-     *
-     * This prevents two simultaneous close
-     * requests from both successfully closing
-     * the same trade.
-     */
-    return this.prisma.$transaction(
-      async (tx) => {
-        const currentTrade =
-          await tx.trade.findFirst({
-            where: {
-              id: tradeId,
-
-              account: {
-                userId,
-              },
-
-              status: 'OPEN',
-            },
-          });
-
-        if (!currentTrade) {
-          throw new BadRequestException(
-            'Trade is no longer open',
-          );
-        }
-
-        return tx.trade.update({
-          where: {
-            id: tradeId,
-          },
+    // Atomically claim the open trade; concurrent requests cannot overwrite it.
+    return this.prisma.$transaction(async (tx) => {
+        const result = await tx.trade.updateMany({
+          where: { id: tradeId, account: { userId }, status: 'OPEN' },
 
           data: {
             status: 'CLOSED',
@@ -491,6 +467,10 @@ export class TradesService {
               calculation.outcome,
           },
         });
+        if (result.count !== 1) {
+          throw new BadRequestException('Trade is no longer open');
+        }
+        return tx.trade.findUniqueOrThrow({ where: { id: tradeId } });
       },
     );
   }
