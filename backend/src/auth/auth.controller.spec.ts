@@ -1,3 +1,4 @@
+jest.mock('./jwt-auth.guard', () => ({ JwtAuthGuard: class { canActivate() { return true; } } }));
 import { AuthService } from './auth.service';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuthController } from './auth.controller';
