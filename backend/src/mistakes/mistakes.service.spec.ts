@@ -1,3 +1,4 @@
+import { PrismaService } from '../prisma/prisma.service';
 import { Test, TestingModule } from '@nestjs/testing';
 import { MistakesService } from './mistakes.service';
 
@@ -6,7 +7,7 @@ describe('MistakesService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [MistakesService],
+      providers: [MistakesService, { provide: PrismaService, useValue: {} }],
     }).compile();
 
     service = module.get<MistakesService>(MistakesService);
