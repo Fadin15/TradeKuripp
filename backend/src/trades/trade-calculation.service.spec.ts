@@ -27,6 +27,13 @@ describe('TradeCalculationService', () => {
     service = new TradeCalculationService();
   });
 
+  it('rejects non-finite financial inputs', () => {
+    for (const value of ['NaN', 'Infinity', '-Infinity']) {
+      expect(() => service.calculate(baseInput({ entryPrice: decimal(value) })))
+        .toThrow(BadRequestException);
+    }
+  });
+
   describe('LONG trades', () => {
     it('should calculate a profitable LONG trade', () => {
       const result = service.calculate(
