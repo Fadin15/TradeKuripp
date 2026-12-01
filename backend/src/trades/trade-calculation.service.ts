@@ -86,6 +86,12 @@ export class TradeCalculationService {
   private validateInput(
     input: TradeCalculationInput,
   ): void {
+    const values = [input.entryPrice, input.exitPrice, input.quantity,
+      input.contractMultiplier, input.fees, input.stopLoss];
+    if (values.some((value) => value !== null && !value.isFinite())) {
+      throw new BadRequestException('Trade values must be finite');
+    }
+
     if (
       input.direction !== 'LONG' &&
       input.direction !== 'SHORT'
