@@ -7,7 +7,7 @@ import {
   useContainerWidth,
   verticalCompactor,
   type Layout,
-  type Layouts,
+  type ResponsiveLayouts,
 } from "react-grid-layout";
 
 import "react-grid-layout/css/styles.css";
@@ -59,7 +59,7 @@ const STORAGE_KEY = "tradekuripp-dashboard-layout-v4";
   └──────────────────────────────────────────────┘
 */
 
-const DEFAULT_LAYOUTS: Layouts = {
+const DEFAULT_LAYOUTS: ResponsiveLayouts = {
   /* =======================================================
      DESKTOP
      ======================================================= */
@@ -650,7 +650,7 @@ export default function DashboardPage() {
     useState(false);
 
   const [layouts, setLayouts] =
-    useState<Layouts>(DEFAULT_LAYOUTS);
+    useState<ResponsiveLayouts>(DEFAULT_LAYOUTS);
 
   const {
     width,
@@ -674,7 +674,7 @@ export default function DashboardPage() {
         return;
       }
 
-      const parsed = JSON.parse(saved) as Layouts;
+      const parsed = JSON.parse(saved) as ResponsiveLayouts;
 
       if (
         parsed &&
@@ -732,7 +732,7 @@ export default function DashboardPage() {
 
   function handleLayoutChange(
     _currentLayout: Layout,
-    allLayouts: Layouts,
+    allLayouts: ResponsiveLayouts,
   ) {
     setLayouts(allLayouts);
 
